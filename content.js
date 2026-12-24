@@ -1,10 +1,12 @@
-function initializeExtension() {
-    // Your initialization code here for Explain this extension;
-    const button = document.createElement('button');
-    button.textContent = 'Explain this';
-    document.body.appendChild(button);
+const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-    button.addEventListener('click', () => {
-        alert('Explain this button clicked!');
-    });
-}
+await chrome.scripting.executeScript({
+  target: { tabId: tab.id },
+  func: () => {
+    const linkTexts = [...document.querySelectorAll("a")]
+      .map((a) => a.textContent.trim())
+      .filter(Boolean);
+
+    console.log("Page links:", linkTexts);
+  },
+});
